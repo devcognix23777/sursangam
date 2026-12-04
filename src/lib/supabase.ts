@@ -35,8 +35,18 @@ export const supabase: SupabaseClient | null = backendConfigured
         storage: Platform.OS === 'web' ? undefined : secureStorage,
         autoRefreshToken: true,
         persistSession: true,
-        detectSessionInUrl: false,
+        // Web picks up the ?code= from email links; native handles deep links itself.
+        detectSessionInUrl: Platform.OS === 'web',
         flowType: 'pkce',
       },
     })
   : null;
+
+/** Where email confirmation and reset links should land. */
+export function authRedirectUrl(path = ''): string {
+  if (Platform.OS === 'web' && typeof window !== 'undefined') {
+    const base = (process.env.EXPO_BASE_URL ?? '').replace(/\/$/, '');
+    return `${window.location.origin}${base}/${path}`;
+  }
+  return `sursangam://${path}`;
+}

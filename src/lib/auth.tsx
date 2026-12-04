@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { supabase } from './supabase';
+import { supabase, authRedirectUrl } from './supabase';
 import { backendConfigured } from './env';
 
 type AuthState = {
@@ -38,12 +38,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     },
     async signUpWithEmail(email, password) {
       if (!supabase) return NO_BACKEND;
-      const { error } = await supabase.auth.signUp({ email: email.trim(), password });
+      const { error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: authRedirectUrl() } });
       return error?.message ?? null;
     },
     async resetPassword(email) {
       if (!supabase) return NO_BACKEND;
-      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: 'sursangam://reset-password' });
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: authRedirectUrl('reset-password') });
       return error?.message ?? null;
     },
     async signOut() { await supabase?.auth.signOut(); },
