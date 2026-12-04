@@ -24,13 +24,13 @@ export default function Discover() {
     <Screen>
       <Text variant="headline" style={{ marginTop: space.md }}>Discover</Text>
       <View style={{ marginTop: space.lg }}>
-        <TextField label="Search songs or artists" value={q} onChangeText={setQ} returnKeyType="search" autoCorrect={false} />
+        <TextField label="Search" placeholder="Songs, artists, films" value={q} onChangeText={setQ} returnKeyType="search" autoCorrect={false} />
       </View>
       <FlatList horizontal data={LANGUAGES as readonly string[]} keyExtractor={(l) => l} showsHorizontalScrollIndicator={false}
         style={{ marginTop: space.md }} contentContainerStyle={{ gap: space.xs }}
         renderItem={({ item }) => <Chip label={item} selected={lang === item} onPress={() => setLang(lang === item ? null : item)} />} />
       <View style={{ marginTop: space.lg }}>
-        {error ? <EmptyState title="Search is offline" body={error} /> : results.length === 0 ? (
+        {error ? <EmptyState motif="fermata" title="Search is resting" body={error} /> : results.length === 0 ? (
           <EmptyState title={q || lang ? 'No matches yet' : 'Nothing to discover yet'} body="Only licensed karaoke tracks appear in search. The catalogue grows as licences are added." />
         ) : (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.md, justifyContent: 'space-between' }}>

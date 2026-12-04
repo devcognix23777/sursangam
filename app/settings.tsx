@@ -26,7 +26,7 @@ export default function Settings() {
       <View style={{ borderRadius: radius.lg, backgroundColor: c.surface.raised, borderWidth: 1, borderColor: c.surface.stroke }}>
         <Row label="App permissions" onPress={() => Linking.openSettings()} />
       </View>
-      <Text variant="caption" tone="tertiary" style={{ marginTop: space.lg }}>Privacy policy, terms and account deletion are added before public release (see docs/SECURITY_CHECKLIST.md).</Text>
+      <Text variant="caption" tone="tertiary" style={{ marginTop: space.lg }}>Privacy policy, terms and account deletion will live here before SurSangam opens to the public.</Text>
     </Screen>
   );
 }

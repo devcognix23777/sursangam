@@ -1,22 +1,58 @@
 import React from 'react';
-import { View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
-import { radius, space } from '@/theme/tokens';
+import { Pressable, View } from 'react-native';
+import Svg, { Line, Path, Circle } from 'react-native-svg';
+import { space } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Text } from './Text';
-import { Button } from './Button';
+import { Icon } from './Icon';
 
-/** Empty states draw a quiet staff line + resting waveform instead of a generic illustration. */
-export function EmptyState({ title, body, actionLabel, onAction }: { title: string; body: string; actionLabel?: string; onAction?: () => void }) {
+/**
+ * Empty states are written like liner notes, not drawn like cards:
+ * a five-line staff runs out to the margin and ends on a notation mark that
+ * names the state. "rest" means nothing here yet, "fermata" means paused or
+ * offline, "double-bar" means caught up. No box, no illustration.
+ */
+export type EmptyMotif = 'rest' | 'fermata' | 'double-bar';
+
+function Notation({ motif, color, staff }: { motif: EmptyMotif; color: string; staff: string }) {
+  return (
+    <Svg width={200} height={34} viewBox="0 0 200 34">
+      {[3, 10, 17, 24, 31].map((y) => <Line key={y} x1={0} x2={150} y1={y} y2={y} stroke={staff} strokeWidth={1} />)}
+      {motif === 'rest' && (
+        <Path d="M164 4 L172 13 L165 19 L173 27 Q166 23 168 31" stroke={color} strokeWidth={2.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+      {motif === 'fermata' && (
+        <>
+          <Path d="M160 26 Q173 6 186 26" stroke={color} strokeWidth={2.2} fill="none" strokeLinecap="round" />
+          <Circle cx={173} cy={24} r={2.6} fill={color} />
+        </>
+      )}
+      {motif === 'double-bar' && (
+        <>
+          <Line x1={152} x2={152} y1={3} y2={31} stroke={color} strokeWidth={1.4} />
+          <Line x1={158} x2={158} y1={3} y2={31} stroke={color} strokeWidth={4} />
+        </>
+      )}
+    </Svg>
+  );
+}
+
+export function EmptyState({ title, body, actionLabel, onAction, motif = 'rest' }: {
+  title: string; body: string; actionLabel?: string; onAction?: () => void; motif?: EmptyMotif;
+}) {
   const { c } = useTheme();
   return (
-    <View style={{ backgroundColor: c.surface.raised, borderRadius: radius.lg, borderWidth: 1, borderColor: c.surface.stroke, padding: space.lg, gap: space.sm }}>
-      <Svg width="100%" height={36} viewBox="0 0 300 36" preserveAspectRatio="none">
-        <Path d="M0 18 H110 Q120 18 124 10 T134 18 T144 26 T154 18 T164 14 T174 18 H300" stroke={c.amethyst} strokeWidth={1.5} fill="none" strokeLinecap="round" />
-      </Svg>
-      <Text variant="title">{title}</Text>
-      <Text tone="secondary">{body}</Text>
-      {actionLabel && onAction ? <View style={{ marginTop: space.xs, alignItems: 'flex-start' }}><Button label={actionLabel} variant="secondary" onPress={onAction} /></View> : null}
+    <View style={{ gap: space.sm, paddingVertical: space.md }} accessible accessibilityLabel={`${title}. ${body}`}>
+      <Notation motif={motif} color={motif === 'fermata' ? c.rose : c.orchid} staff={c.surface.stroke} />
+      <Text variant="title" style={{ marginTop: space.xs }}>{title}</Text>
+      <Text tone="secondary" style={{ maxWidth: 320 }}>{body}</Text>
+      {actionLabel && onAction ? (
+        <Pressable accessibilityRole="button" onPress={onAction} hitSlop={8}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: space.xxs, alignSelf: 'flex-start', marginTop: space.xs }}>
+          <Text variant="bodyStrong" color={c.teal}>{actionLabel}</Text>
+          <Icon name="chevron-right" color={c.teal} size={18} />
+        </Pressable>
+      ) : null}
     </View>
   );
 }

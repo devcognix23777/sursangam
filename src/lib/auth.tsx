@@ -14,7 +14,7 @@ type AuthState = {
 };
 
 const Ctx = createContext<AuthState | null>(null);
-const NO_BACKEND = 'SurSangam isn\u2019t connected to its server yet. Add Supabase keys to .env (see docs/INSTALL.md).';
+const NO_BACKEND = 'SurSangam can’t reach its server right now. Please try again in a moment.';
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.2 — 2026-12-04 — Design refinement pass
+
+- Empty states redrawn as liner notes: an open staff line ending on a notation mark (rest, fermata, double bar) instead of repeated boxed cards.
+- Sing tab is now a numbered set list with honest status ("In production", "Planned") replacing internal "Phase n" labels.
+- Home: stacked "coming soon" cards replaced by a single ruled "Coming up" programme.
+- Welcome: ghost "Explore first" button replaced by a quiet "Look around first" text link.
+- Discover search gets a placeholder; offline search uses the fermata state.
+- Fixed literal "\u2019" showing in Studio and Notifications copy.
+- Removed developer notes (docs paths, OAuth setup) from user-facing screens.
+- Auth redirect fix (c9cecf5): confirmation and reset links return to the live preview instead of localhost.
+
 ## 0.1.0 — 2026-12-04
 ### Added
 - Expo SDK 58 + TypeScript + Expo Router app scaffold.

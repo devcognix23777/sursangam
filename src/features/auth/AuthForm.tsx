@@ -51,11 +51,6 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
         <Button label={mode === 'sign-in' ? t.auth.signIn : t.auth.signUp} size="lg" full loading={busy} onPress={submit} />
         {mode === 'sign-in' ? <Button label={t.auth.forgot} variant="ghost" onPress={() => router.push('/(auth)/forgot-password')} /> : null}
       </View>
-      <View style={{ marginTop: space.xl, gap: space.sm }}>
-        <Text variant="caption" tone="tertiary" align="center">
-          Google{Platform.OS === 'ios' ? ' and Apple' : ''} sign-in activate once OAuth client IDs are configured (docs/INSTALL.md).
-        </Text>
-      </View>
     </Screen>
   );
 }

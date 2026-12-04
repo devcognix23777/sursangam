@@ -58,6 +58,30 @@ function Shelf({ shelf, onSing }: { shelf: HomeShelf; onSing: (s: CatalogSong) =
   );
 }
 
+
+/** What's next on the bill, set like a concert programme rather than as stacked empty cards. */
+const PROGRAMME = [
+  { label: 'Live rooms', note: 'Sing together in real time with friends.' },
+  { label: 'Weekly challenges', note: 'A new theme every week, with a leaderboard.' },
+  { label: 'Duets', note: 'Record a part and invite a friend to add theirs.' },
+];
+function ComingUp() {
+  const { c } = useTheme();
+  return (
+    <View style={{ marginTop: space.xxl }}>
+      <Text variant="overline" tone="tertiary">COMING UP ON SURSANGAM</Text>
+      <View style={{ marginTop: space.sm, borderTopWidth: 1, borderColor: c.surface.stroke }}>
+        {PROGRAMME.map((p) => (
+          <View key={p.label} style={{ flexDirection: 'row', alignItems: 'baseline', paddingVertical: space.md, borderBottomWidth: 1, borderColor: c.surface.stroke, gap: space.md }}>
+            <Text variant="bodyStrong" style={{ width: 132 }}>{p.label}</Text>
+            <Text variant="caption" tone="secondary" style={{ flex: 1 }}>{p.note}</Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
 export default function Home() {
   const { c } = useTheme();
   const { displayName, username } = useOnboarding();
@@ -66,7 +90,7 @@ export default function Home() {
   const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async () => {
-    try { setError(null); setShelves(await fetchHome()); } catch (e: any) { setError(e?.message ?? 'Couldn\u2019t load songs.'); setShelves([]); }
+    try { setError(null); setShelves(await fetchHome()); } catch (e: any) { setError(e?.message ?? 'Couldn’t load songs.'); setShelves([]); }
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -101,18 +125,16 @@ export default function Home() {
         ) : (
           <View style={{ marginTop: space.xl }}>
             <EmptyState
-              title={error ? 'We couldn\u2019t reach the stage' : 'The catalogue is being tuned'}
-              body={error ? error : 'Licensed karaoke tracks appear here as they\u2019re added. Meanwhile, sing along to music you own from your device.'}
+              title={error ? 'We couldn’t reach the stage' : 'The catalogue is being tuned'}
+              body={error ? error : 'Licensed karaoke tracks appear here as they’re added. Meanwhile, sing along to music you own from your device.'}
+              motif={error ? 'fermata' : 'rest'}
               actionLabel={error ? 'Try again' : 'Import my music'}
               onAction={error ? load : () => router.push('/(tabs)/studio')}
             />
           </View>
         )}
 
-        <SectionHeader title="Live rooms" eyebrow="Sing together" />
-        <EmptyState title="No rooms on air" body="Live duets open in a coming release. Rooms your friends start will show up here." />
-        <SectionHeader title="Weekly challenges" />
-        <EmptyState title="First challenge drops soon" body="Themed weekly challenges with leaderboards are on the roadmap." />
+        <ComingUp />
       </ScrollView>
     </SafeAreaView>
   );

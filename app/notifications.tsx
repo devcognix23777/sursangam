@@ -14,7 +14,7 @@ export default function Notifications() {
       </Pressable>
       <Text variant="headline">Notifications</Text>
       <Text tone="secondary" style={{ marginVertical: space.lg }}>Duet invites, comments and friend requests.</Text>
-      <EmptyState title="All quiet backstage" body="You\u2019re all caught up." />
+      <EmptyState motif="double-bar" title="All quiet backstage" body="You’re all caught up." />
     </Screen>
   );
 }

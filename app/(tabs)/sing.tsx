@@ -1,39 +1,47 @@
 import React from 'react';
 import { View } from 'react-native';
 import { Icon, IconName, Screen, Text } from '@/components';
-import { radius, space } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 
-type Mode = { icon: IconName; title: string; body: string; phase: string };
+type Status = 'in-production' | 'planned';
+type Mode = { icon: IconName; title: string; body: string; status: Status };
 const MODES: Mode[] = [
-  { icon: 'mic', title: 'Audio karaoke', body: 'Your voice over a licensed backing track, with synced lyrics.', phase: 'Phase 2' },
-  { icon: 'video', title: 'Video performance', body: 'Front or rear camera, portrait or landscape.', phase: 'Phase 2' },
-  { icon: 'duet', title: 'Duet', body: 'Record your part; a friend adds theirs.', phase: 'Phase 5' },
-  { icon: 'live', title: 'Live duet', body: 'Sing together in real time over WebRTC.', phase: 'Phase 5' },
+  { icon: 'mic', title: 'Audio karaoke', body: 'Your voice over a licensed backing track, lyrics in time.', status: 'in-production' },
+  { icon: 'video', title: 'Video performance', body: 'Front or rear camera, portrait or landscape.', status: 'in-production' },
+  { icon: 'duet', title: 'Duet', body: 'Record your part. A friend adds theirs, with both your consent.', status: 'planned' },
+  { icon: 'live', title: 'Live duet', body: 'Sing together in real time, wherever you both are.', status: 'planned' },
 ];
+const STATUS_LABEL: Record<Status, string> = { 'in-production': 'In production', planned: 'Planned' };
 
 /**
- * Mode picker. Modes are shown with their honest build status rather than as
- * tappable fakes; each becomes a real entry point as its engine lands.
+ * The mode picker reads like a set list: numbered, ruled, no cards.
+ * Each mode carries its honest build status and becomes tappable only
+ * once its engine actually processes audio.
  */
 export default function Sing() {
   const { c } = useTheme();
   return (
     <Screen>
-      <Text variant="headline" style={{ marginTop: space.md }}>How will you sing?</Text>
-      <Text tone="secondary" style={{ marginTop: space.xs }}>Choose a mode. Every mode works without the camera except video.</Text>
-      <View style={{ gap: space.sm, marginTop: space.xl }}>
-        {MODES.map((m) => (
-          <View key={m.title} accessible accessibilityLabel={`${m.title}. ${m.body}. Available in ${m.phase}.`}
-            style={{ flexDirection: 'row', gap: space.md, padding: space.lg, borderRadius: radius.lg, backgroundColor: c.surface.raised, borderWidth: 1, borderColor: c.surface.stroke }}>
-            <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.surface.overlay, alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name={m.icon} color={c.orchid} />
+      <Text variant="overline" color={c.teal} style={{ marginTop: space.md }}>TONIGHT’S SET LIST</Text>
+      <Text variant="headline" style={{ marginTop: space.xs }}>How will you sing?</Text>
+      <Text tone="secondary" style={{ marginTop: space.xs, maxWidth: 320 }}>Every mode works without a camera, except video.</Text>
+      <View style={{ marginTop: space.xl, borderTopWidth: 1, borderColor: c.surface.stroke }}>
+        {MODES.map((m, i) => (
+          <View key={m.title} accessible accessibilityLabel={`${m.title}. ${m.body}. ${STATUS_LABEL[m.status]}.`}
+            style={{ flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingVertical: space.lg, borderBottomWidth: 1, borderColor: c.surface.stroke }}>
+            <Text variant="title" tone="tertiary" style={{ width: 32, fontVariant: ['tabular-nums'] }}>{String(i + 1).padStart(2, '0')}</Text>
+            <View style={{ flex: 1, gap: space.xxs }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.xs }}>
+                <Icon name={m.icon} color={c.orchid} size={18} />
+                <Text variant="title">{m.title}</Text>
+              </View>
+              <Text tone="secondary">{m.body}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.xs, marginTop: space.xs }}>
+                <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: m.status === 'in-production' ? c.teal : c.text.tertiary }} />
+                <Text variant="caption" tone={m.status === 'in-production' ? 'secondary' : 'tertiary'}>{STATUS_LABEL[m.status]}</Text>
+              </View>
             </View>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text variant="bodyStrong">{m.title}</Text>
-              <Text variant="caption" tone="secondary">{m.body}</Text>
-            </View>
-            <Text variant="overline" tone="tertiary">{m.phase.toUpperCase()}</Text>
           </View>
         ))}
       </View>

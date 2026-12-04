@@ -1,8 +1,8 @@
 import React from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import Svg, { Path } from 'react-native-svg';
-import { Button, Screen, Text, Wordmark } from '@/components';
+import { Button, Icon, Screen, Text, Wordmark } from '@/components';
 import { space } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useOnboarding } from '@/features/onboarding/store';
@@ -21,6 +21,7 @@ function Staff() {
 }
 
 export default function Welcome() {
+  const { c } = useTheme();
   const setGuest = useOnboarding((s) => s.set);
   return (
     <Screen scroll={false} style={{ flex: 1 }}>
@@ -34,7 +35,11 @@ export default function Welcome() {
         <View style={{ gap: space.sm, paddingBottom: space.lg }}>
           <Button label={t.welcome.create} size="lg" full onPress={() => router.push('/(auth)/sign-up')} />
           <Button label={t.welcome.signIn} variant="secondary" size="lg" full onPress={() => router.push('/(auth)/sign-in')} />
-          <Button label="Explore first" variant="ghost" full onPress={() => { setGuest({ guest: true }); router.replace('/(tabs)'); }} />
+          <Pressable accessibilityRole="button" hitSlop={10} onPress={() => { setGuest({ guest: true }); router.replace('/(tabs)'); }}
+            style={{ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 12 }}>
+            <Text variant="bodyStrong" tone="secondary">Look around first</Text>
+            <Icon name="chevron-right" color={c.text.secondary} size={18} />
+          </Pressable>
         </View>
       </View>
     </Screen>
