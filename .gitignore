@@ -17,3 +17,4 @@ coverage/
 expo-env.d.ts
 .DS_Store
 supabase/.temp/
+dist-web/
