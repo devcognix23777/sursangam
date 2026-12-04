@@ -1,0 +1,23 @@
+# Minimal Supabase CLI config. Run `supabase init` to regenerate the full file if needed.
+project_id = "sursangam"
+
+[api]
+port = 54321
+schemas = ["public"]
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+site_url = "sursangam://"
+additional_redirect_urls = ["sursangam://reset-password"]
+minimum_password_length = 8
+enable_signup = true
+
+[auth.rate_limit]
+email_sent = 4
+sign_in_sign_ups = 30
+
+[storage]
+file_size_limit = "500MiB"

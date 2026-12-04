@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="ss-flow" x1="20" y1="18" x2="100" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BD69E8"/>
+      <stop offset="0.55" stop-color="#6335A8"/>
+      <stop offset="1" stop-color="#39D9C5"/>
+    </linearGradient>
+  </defs>
+  <!-- Flowing S: two opposed arcs that read as a sung phrase -->
+  <path d="M86 30C78 21 66 17 54 19C38 22 30 34 34 45C38 56 52 58 62 60C74 62 88 66 88 80C88 95 72 103 56 101C45 100 37 95 32 89"
+        stroke="url(#ss-flow)" stroke-width="10" stroke-linecap="round"/>
+  <!-- Soundwave pulse riding through the S's spine -->
+  <g stroke-linecap="round" stroke-width="5">
+    <path d="M47 54V66" stroke="#EF8FAF"/>
+    <path d="M57 48V72" stroke="#D9D5E2"/>
+    <path d="M67 52V68" stroke="#39D9C5"/>
+  </g>
+</svg>
