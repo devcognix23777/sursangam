@@ -20,3 +20,7 @@
 
 ## 0.0.1 — 2026-12-04
 - Phase 0 audit, project status, TODO.
+
+## 0.1.1 — 2026-12-04
+- Web preview (react-native-web) published at /preview via GitHub Pages.
+- Database schema, RLS and storage applied to the live Supabase project.

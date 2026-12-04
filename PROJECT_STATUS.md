@@ -27,3 +27,8 @@ _Last updated: 2026-12-04_
 
 ## Not yet verified
 Visual QA and interaction testing on physical Android/iOS devices (no devices in the build environment). Google/Apple sign-in need OAuth client IDs.
+
+## Update 2026-12-04 (15:55 IST)
+- Web preview live on GitHub Pages: https://devcognix23777.github.io/sursangam/preview/ (export in `/preview`, root `.nojekyll`).
+- Supabase project `hhmtxftuddapkdbwrbyt` (Mumbai) provisioned. Migrations 0100–0400 applied via Management API SQL; recorded in `supabase_migrations.schema_migrations`. Verified: 36 public tables, RLS on all 36, 90 policies, buckets recordings/user-music/catalogue/avatars.
+- Pending: `media-url` edge function deploy (token lacks Edge Functions write), auth URL config, publishable key in app env, preview rebuild with live backend.
